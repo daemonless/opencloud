@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15
+ARG BASE_VERSION=15.1
 
 ARG UPSTREAM_URL="https://api.github.com/repos/opencloud-eu/opencloud/releases/latest"
 ARG UPSTREAM_JQ=".tag_name"
@@ -16,7 +16,7 @@ ARG GOPROXY=""
 ENV GOPROXY=${GOPROXY:-https://proxy.golang.org,direct}
 
 # Install build tools
-RUN pkg update && pkg install -y FreeBSD-set-devel bash go126 gmake npm-node24 git && \
+RUN pkg update && pkg install -y FreeBSD-set-devel bash go127 gmake npm-node24 git && \
     pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
 ARG UPSTREAM_URL
@@ -32,7 +32,7 @@ RUN fetch -qo /tmp/opencloud.tar.gz "$(cat /tarball_url)" && \
     mkdir -m 0755 /opencloud && \
     tar -C /opencloud -xzf /tmp/opencloud.tar.gz --strip-components 1
 
-RUN ln -sf /usr/local/bin/go126 /usr/local/bin/go
+RUN ln -sf /usr/local/bin/go127 /usr/local/bin/go
 
 WORKDIR /opencloud
 
