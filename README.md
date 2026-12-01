@@ -200,7 +200,7 @@ To configure OpenCloud further, you can check out the list of [environment varia
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
-**Base:** FreeBSD 15
+**Base:** FreeBSD 15.1
 
 ---
 
