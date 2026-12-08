@@ -18,12 +18,47 @@ OpenCloud is a modern file-sync and share platform.
 | **Source** | [https://github.com/daemonless/opencloud](https://github.com/daemonless/opencloud) |
 | **Website** | [https://opencloud.eu/](https://opencloud.eu/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+!!! warning "Work in Progress"
+This image is functional but may change significantly in a future release.
+
+## Breaking changes
+### untagged -> 0.1.0
+- `config` and data directories moved from `/config/.opencloud` to `/config`
+  Existing data will be moved automatically during container initialization.
+
+## Upgrade from 6.2.0 to 7.0.0
+The upgrade requires a change to the configuration of the "sharing" service. Please follow the steps outlined in the [Upgrade Guide](https://docs.opencloud.eu/docs/admin/maintenance/upgrade/upgrade-guide#verify-configuration-changes) to achieve that.
+
+## First run
+OpenCloud generates a default config with insecure settings (no TLS validation) on first start
+or if the file `/config/config/opencloud.yaml` does not exist.
+
+You can define the inital password for the `admin` user by setting the environment variable `IDM_ADMIN_PASSWORD` like this:
+```yaml
+services:
+  opencloud:
+    environment:
+      - IDM_ADMIN_PASSWORD=<your_admin_password>
+```
+
+If you do not set the password with the variable above, OpenCloud generates a random password for the `admin` user and
+you can find it in the logs or in the file `/config/config/opencloud.yaml`.
+
+## Remarks
+So far I have only tested this image with `bridge` networking.
+You may need to add an `extra_host` to your compose file to allow opencloud to connect to it's internal IDP.
+That is at least what I had to do.
+```yaml
+services:
+  opencloud:
+    extra_hosts:
+      - "host-hostname:127.0.0.1"
+```
+## Additional environment variables
+To configure OpenCloud further, you can check out the list of [environment variables](https://docs.opencloud.eu/docs/next/dev/server/services/web/environment-variables).
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -111,6 +146,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **OpenCloud** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install opencloud
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -158,45 +201,10 @@ Open `http://<server>:9200` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `9200` | TCP | Web UI |
 
-!!! warning "Work in Progress"
-This image is functional but may change significantly in a future release.
-
-## Breaking changes
-### untagged -> 0.1.0
-- `config` and data directories moved from `/config/.opencloud` to `/config`
-  Existing data will be moved automatically during container initialization.
-
-## Upgrade from 6.2.0 to 7.0.0
-The upgrade requires a change to the configuration of the "sharing" service. Please follow the steps outlined in the [Upgrade Guide](https://docs.opencloud.eu/docs/admin/maintenance/upgrade/upgrade-guide#verify-configuration-changes) to achieve that.
-
-## First run
-OpenCloud generates a default config with insecure settings (no TLS validation) on first start
-or if the file `/config/config/opencloud.yaml` does not exist.
-
-You can define the inital password for the `admin` user by setting the environment variable `IDM_ADMIN_PASSWORD` like this:
-```yaml
-services:
-  opencloud:
-    environment:
-      - IDM_ADMIN_PASSWORD=<your_admin_password>
-```
-
-If you do not set the password with the variable above, OpenCloud generates a random password for the `admin` user and
-you can find it in the logs or in the file `/config/config/opencloud.yaml`.
-
-## Remarks
-So far I have only tested this image with `bridge` networking.
-You may need to add an `extra_host` to your compose file to allow opencloud to connect to it's internal IDP.
-That is at least what I had to do.
-```yaml
-services:
-  opencloud:
-    extra_hosts:
-      - "host-hostname:127.0.0.1"
-```
-## Additional environment variables
-To configure OpenCloud further, you can check out the list of [environment variables](https://docs.opencloud.eu/docs/next/dev/server/services/web/environment-variables).
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)

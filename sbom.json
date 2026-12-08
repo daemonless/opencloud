@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T18:06:56Z",
+  "generated": "2026-12-08T20:12:00Z",
   "image": "opencloud",
   "tags": {
     "latest": {
-      "app_version": "9.2.0",
+      "app_version": "9.3.0",
       "arch": "amd64",
-      "generated": "2026-12-01T18:06:14Z",
+      "generated": "2026-12-08T20:11:17Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -70,7 +70,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -189,7 +189,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -210,7 +210,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -266,21 +266,21 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.3"
+            "version": "2.9.4"
           },
           {
             "licenses": [
@@ -1314,7 +1314,7 @@
           {
             "name": "github.com/opencloud-eu/libre-graph-api-go",
             "purl": "",
-            "version": "v1.0.9-0.20261016073229-17ed3d5dd346"
+            "version": "v1.0.9-0.20261119152805-1a7a500a264e"
           },
           {
             "name": "github.com/opencloud-eu/opencloud",
@@ -1324,7 +1324,7 @@
           {
             "name": "github.com/opencloud-eu/reva/v3",
             "purl": "",
-            "version": "v3.0.1"
+            "version": "v3.1.0"
           },
           {
             "name": "github.com/opencloud-eu/secure",
@@ -1549,7 +1549,7 @@
           {
             "name": "github.com/spf13/pflag",
             "purl": "",
-            "version": "v1.0.10"
+            "version": "v1.1.0"
           },
           {
             "name": "github.com/spf13/viper",
@@ -1722,6 +1722,11 @@
             "version": "v1.47.0"
           },
           {
+            "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+            "purl": "",
+            "version": "v0.23.0"
+          },
+          {
             "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
             "purl": "",
             "version": "v1.46.0"
@@ -1748,6 +1753,11 @@
           },
           {
             "name": "go.opentelemetry.io/otel/sdk",
+            "purl": "",
+            "version": "v1.47.0"
+          },
+          {
+            "name": "go.opentelemetry.io/otel/sdk/log",
             "purl": "",
             "version": "v1.47.0"
           },
@@ -1804,7 +1814,7 @@
           {
             "name": "golang.org/x/oauth2",
             "purl": "",
-            "version": "v0.37.0"
+            "version": "v0.38.0"
           },
           {
             "name": "golang.org/x/sync",
@@ -1913,14 +1923,14 @@
       "summary": {
         "dotnet": 0,
         "freebsd": 40,
-        "go": 322,
+        "go": 324,
         "java": 0,
         "node": 0,
         "php": 0,
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 362
+        "total": 364
       }
     }
   }
