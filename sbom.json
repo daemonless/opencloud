@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-08T20:12:00Z",
+  "generated": "2026-12-23T07:46:43Z",
   "image": "opencloud",
   "tags": {
     "latest": {
       "app_version": "9.3.0",
       "arch": "amd64",
-      "generated": "2026-12-08T20:11:17Z",
+      "generated": "2026-12-23T07:46:07Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -252,7 +252,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -1909,7 +1909,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.26.12"
           }
         ],
         "java": [],
