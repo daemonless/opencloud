@@ -11,6 +11,9 @@ x-daemonless:
   mlock: false
   community: "Discord:https://discord.gg/Kb9tkhecZT"
   appjail: true
+  login:
+    user: "admin"
+    note: "OpenCloud generates a random admin password on first start: see Logs or /config/config/opencloud.yaml."
 
   docs:
     env:
