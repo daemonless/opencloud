@@ -3,7 +3,7 @@ name: opencloud
 x-daemonless:
   title: "OpenCloud"
   icon: ":material-apps:"  # https://pictogrammers.com/library/mdi/ (material-) or https://simpleicons.org/ (simple-)
-  category: "Utilities"
+  category: "Storage & Backup"
   description: "OpenCloud is a modern file-sync and share platform."
   upstream_url: "https://github.com/daemonless/opencloud"
   web_url: "https://opencloud.eu/"

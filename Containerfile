@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15.1
+ARG BASE_VERSION=15
 
 ARG UPSTREAM_URL="https://api.github.com/repos/opencloud-eu/opencloud/releases/latest"
 ARG UPSTREAM_JQ=".tag_name"
@@ -23,7 +23,8 @@ ARG UPSTREAM_URL
 ARG UPSTREAM_JQ
 ARG TARBALL_JQ
 
-RUN fetch -qo /latest.json "${UPSTREAM_URL}" && \
+RUN --mount=type=secret,id=github_token \
+    daemonless fetch -o /latest.json "${UPSTREAM_URL}" && \
     echo $(jq -r "${UPSTREAM_JQ}" /latest.json | sed  's/v//') > /version && \
     echo $(jq -r "${TARBALL_JQ}" /latest.json) > /tarball_url
 
@@ -66,7 +67,7 @@ LABEL org.opencontainers.image.title="OpenCloud" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Utilities" \
+      io.daemonless.category="Storage & Backup" \
       io.daemonless.port="9200" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
       io.daemonless.upstream-url="${UPSTREAM_URL}" \
